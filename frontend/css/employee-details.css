@@ -1,0 +1,19 @@
+#notFoundBox {
+    display: none;
+}
+
+#detailsBox {
+    display: none;
+}
+
+#tab-attendance {
+    display: none;
+}
+
+#tab-leave {
+    display: none;
+}
+
+#tab-payroll {
+    display: none;
+}

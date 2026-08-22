@@ -1,0 +1,42 @@
+.employees-page {
+    width: 100%;
+}
+
+.employees-search {
+    max-width: 280px;
+}
+
+.employees-filter {
+    max-width: 220px;
+}
+
+.employee-table {
+    width: 100%;
+}
+
+.employee-name {
+    font-weight: 600;
+}
+
+.employee-email {
+    font-size: .78rem;
+    color: #64748b;
+}
+
+.employee-actions {
+    white-space: nowrap;
+}
+
+.employee-form {
+    width: 100%;
+}
+
+.employee-form .form-label {
+    font-weight: 700;
+    font-size: .85rem;
+}
+
+.employee-form .form-control,
+.employee-form .form-select {
+    border-radius: 8px;
+}

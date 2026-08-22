@@ -1,0 +1,21 @@
+.avatar-lg{
+    width:64px;
+    height:64px;
+    font-size:22px;
+}
+
+.section-card{
+    border:0;
+}
+
+#profileName{
+    line-height:1.2;
+}
+
+#profileJobLine{
+    margin-top:6px;
+}
+
+#employmentBody{
+    min-height:40px;
+}

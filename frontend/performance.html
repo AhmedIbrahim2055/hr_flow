@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Performance | HRFlow</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body>
+    <nav class="topnav">
+        <a href="dashboard.html" class="topnav-brand"><span class="brand-badge">HR</span> HRFlow</a>
+        <button class="navToggle" onclick="toggleNav()">&#9776;</button>
+        <div class="topnav-links" id="navLinks">
+            <a href="dashboard.html" class="topnav-link">Dashboard</a>
+            <a href="employees.html" class="topnav-link">Employees</a>
+            <a href="departments.html" class="topnav-link admin-only">Departments</a>
+            <a href="attendance.html" class="topnav-link">Attendance</a>
+            <a href="leaves.html" class="topnav-link">Leaves</a>
+            <a href="payroll.html" class="topnav-link">Payroll</a>
+            <a href="performance.html" class="topnav-link active">Performance</a>
+            <a href="recruitment.html" class="topnav-link admin-only">Recruitment</a>
+            <a href="reports.html" class="topnav-link admin-only">Reports</a>
+        </div>
+        <div class="topnav-user">
+            <span class="user-badge" id="userAvatar"></span>
+            <div class="d-none d-md-block">
+                <div class="user-name" id="userName"></div>
+                <div class="user-role" id="userRoleBadge"></div>
+            </div>
+            <a href="profile.html" class="icon-link" title="My Profile"><i class="bi bi-person"></i></a>
+            <a href="settings.html" class="icon-link" title="Settings"><i class="bi bi-gear"></i></a>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="page-wrap container">
+        <div class="page-head">
+            <div>
+                <h1>Performance Reviews</h1>
+                <p class="muted">Track quarterly employee performance</p>
+            </div>
+            <button class="btn btn-primary fw-bold admin-only" onclick="openAddPanel()">
+                <i class="bi bi-plus-lg"></i> Add Review
+            </button>
+        </div>
+
+        <div class="card table-card">
+            <table class="plain-table">
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Period</th>
+                        <th>Score</th>
+                        <th>Reviewer</th>
+                        <th>Status</th>
+                        <th class="admin-only">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="performanceBody"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <div class="overlay" id="performanceOverlay">
+        <div class="panel">
+            <div class="panel-head">
+                <h5 id="panelTitle">Add Review</h5>
+                <button class="panel-close" onclick="closePerformancePanel()">
+                    &times;
+                </button>
+            </div>
+
+            <form onsubmit="return savePerformanceForm(event);">
+                <input type="hidden" id="performanceId" />
+
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label">Employee</label>
+                        <select class="form-select" id="formEmployee" required></select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Period</label>
+                        <input type="text" class="form-control" id="formPeriod" placeholder="e.g. Q3 2026" required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Score</label>
+                        <select class="form-select" id="formScore">
+                            <option value="0">0 - Not scored</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Reviewer</label>
+                        <input type="text" class="form-control" id="formReviewer" required />
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Comments</label>
+                        <textarea class="form-control" id="formComments" rows="3"></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" id="formStatus">
+                            <option value="scheduled">Scheduled</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary fw-bold flex-fill">
+                        Save
+                    </button>
+                    <button type="button" class="btn btn-light border flex-fill" onclick="closePerformancePanel()">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="./js/script.js"></script>
+    <script src="./js/performance.js"></script>
+</body>
+
+</html>

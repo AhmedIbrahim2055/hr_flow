@@ -1,0 +1,40 @@
+ 
+.bar-label {
+    width: 120px;
+    font-weight: 600;
+}
+
+.bar-track {
+    flex: 1;
+    height: 10px;
+    background: #e9ecef;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: #0d6efd;
+    border-radius: 10px;
+}
+
+.bar-value {
+    width: 40px;
+    text-align: right;
+    font-weight: 600;
+}
+
+@media (max-width: 576px) {
+    .bar-row {
+        gap: 8px;
+    }
+
+    .bar-label {
+        width: 90px;
+        font-size: 14px;
+    }
+
+    .bar-value {
+        width: 30px;
+    }
+}

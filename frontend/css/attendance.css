@@ -1,0 +1,7 @@
+#attendanceOverlay {
+    display: none;
+}
+
+#attendanceOverlay.show {
+    display: flex;
+}
